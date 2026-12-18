@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeyCine: Language-Directed Embodied Cinematography via Progress-Grounded Relational Control</title>
+<meta name="description" content="HeyCine: A progress-grounded relational control framework for language-directed embodied cinematography of unscripted moving subjects.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-subtle: #f8fafc;
+    --bg-card: #ffffff;
+    --ink: #0f172a;
+    --ink-soft: #334155;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --accent: #0f62fe;
+    --accent-soft: #eef4ff;
+    --emerald: #059669;
+    --emerald-bg: #ecfdf5;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07);
+    --shadow-lg: 0 22px 54px rgba(15, 23, 42, 0.09);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0f62fe, #06b6d4);
+    box-shadow: 0 0 0 4px rgba(15, 98, 254, 0.12);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .lang-btn {
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lang-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 900px; margin: 0 auto; }
+
+  .hero {
+    padding: 58px 0 48px;
+    text-align: center;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #eff5ff 0%, #ffffff 74%);
+    border-bottom: 1px solid var(--line);
+  }
+  .venue-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid #d0e2ff;
+    color: #0043ce;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    margin: 0 auto 14px;
+    max-width: 960px;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(120deg, #0f172a 0%, #0f62fe 55%, #0891b2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-authors {
+    margin: 16px auto 8px;
+    max-width: 920px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.8;
+  }
+  .hero-authors span { white-space: nowrap; }
+  .hero-authors sup { font-size: 11px; color: var(--accent); margin-left: 1px; font-weight: 700; }
+  .hero-affils {
+    margin: 0 auto 6px;
+    max-width: 900px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+  .hero-affils sup { font-size: 10.5px; color: var(--accent); margin-right: 2px; font-weight: 700; }
+  .hero-notes {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .cta-pills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.18s ease;
+  }
+  .cta-pill.primary {
+    background: var(--ink);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+  }
+  .cta-pill.primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .cta-pill.secondary {
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+  }
+  .cta-pill.secondary:hover { border-color: var(--ink); background: var(--bg-subtle); }
+  .cta-pill.soon {
+    background: var(--bg-subtle);
+    color: var(--muted);
+    border: 1px dashed var(--line-strong);
+    cursor: default;
+  }
+
+  .tldr-box {
+    margin: 34px auto 0;
+    max-width: 980px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #dbe7ff;
+    border-radius: var(--radius-lg);
+    padding: 26px 30px;
+    text-align: left;
+    box-shadow: var(--shadow-md);
+  }
+  .tldr-lead {
+    margin: 0 0 18px;
+    font-size: 16px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+  }
+  .tldr-lead strong { color: var(--ink); }
+  .tldr-lead em { color: #0043ce; font-style: italic; font-weight: 500; }
+  .feature-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .pillar {
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+  .pillar-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .pillar-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+  .pillar-desc {
+    font-size: 12.8px;
+    color: var(--muted);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  section { padding: 56px 0; }
+  section.alt-bg {
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 28px;
+  }
+  .sec-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .sec-header h2 {
+    margin: 0 0 10px;
+    font-size: clamp(23px, 3vw, 31px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .sec-header p { margin: 0; font-size: 15.5px; color: var(--muted); }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-lg);
+  }
+  .figure-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-sm);
+  }
+  .figure-caption {
+    margin: 14px 6px 2px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+  .figure-caption strong { color: var(--ink); }
+
+  /* Video showcase roadmap card */
+  .reel-card {
+    background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+    color: #f8fafc;
+    border-radius: var(--radius-lg);
+    padding: 32px 34px;
+    box-shadow: var(--shadow-lg);
+  }
+  .reel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .reel-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    color: #7dd3fc;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .reel-card h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .reel-card > p {
+    margin: 0 0 22px;
+    color: #cbd5e1;
+    font-size: 14.5px;
+    max-width: 780px;
+  }
+  .reel-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .reel-item {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-sm);
+    padding: 14px 15px;
+  }
+  .reel-item .r-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: #7dd3fc;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .reel-item .r-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+  .reel-item .r-desc {
+    font-size: 12.2px;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .stage-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+  }
+  .stage-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .stage-rate {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .stage-card h4 { margin: 0 0 6px; font-size: 15.5px; }
+  .stage-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.58; }
+
+  .data-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 24px;
+    align-items: center;
+  }
+  .data-points { display: flex; flex-direction: column; gap: 14px; }
+  .data-point {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .data-point h4 { margin: 0 0 5px; font-size: 15px; color: var(--ink); }
+  .data-point p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  .tab-bar {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 1px solid var(--line-strong);
+    background: #ffffff;
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--ink);
+    color: #ffffff;
+    border-color: var(--ink);
+  }
+  .table-wrap {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 11px 14px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th {
+    background: var(--bg-subtle);
+    font-size: 11.8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.priv td { color: #94a3b8; }
+  tr.ours td { background: #f0f6ff; font-weight: 700; color: var(--ink); }
+  tr:last-child td { border-bottom: none; }
+  .best { font-weight: 800; color: var(--ink); }
+  .second { text-decoration: underline; text-underline-offset: 3px; }
+  .table-note {
+    margin: 12px 4px 0;
+    font-size: 12.8px;
+    color: var(--muted);
+  }
+
+  .bibtex-box {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.8px;
+    line-height: 1.6;
+    overflow-x: auto;
+    position: relative;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 960px) {
+    .feature-pillars, .stage-grid, .reel-grid, .data-split { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-dot"></span>
+      <span>HeyCine</span>
+    </a>
+    <div class="nav-links">
+      <a href="#teaser" data-i18n="nav_teaser">Teaser</a>
+      <a href="#demos" data-i18n="nav_demos">Video Reel</a>
+      <a href="#method" data-i18n="nav_method">Method</a>
+      <a href="#dataset" data-i18n="nav_dataset">CineKite-1M</a>
+      <a href="#results" data-i18n="nav_results">Results</a>
+      <a href="#citation" data-i18n="nav_bib">BibTeX</a>
+      <button class="lang-btn" id="langToggle" type="button">中文 / EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <div class="venue-pill" data-i18n="hero_pill">Embodied Cinematography · Progress-Grounded Relational Control</div>
+    <h1><span class="grad">HeyCine:</span> <span data-i18n="hero_title">Language-Directed Embodied Cinematography via Progress-Grounded Relational Control</span></h1>
+
+    <div class="hero-authors">
+      <span>Kui Wu<sup>1,*</sup></span>,&nbsp;
+      <span>Beiyu Guo<sup>2,*</sup></span>,&nbsp;
+      <span>Peijin Lin<sup>2</sup></span>,&nbsp;
+      <span>Fuyuan Yang<sup>3</sup></span>,&nbsp;
+      <span>Haijun Liu<sup>4</sup></span>,&nbsp;
+      <span>Siwen Wang<sup>5</sup></span>,&nbsp;
+      <span>Zhoujun Li<sup>1</sup></span>,&nbsp;
+      <span>Hao Chen<sup>2,&#9993;</sup></span>,&nbsp;
+      <span>Fangwei Zhong<sup>3,&#9993;</sup></span>
+    </div>
+    <div class="hero-affils">
+      <sup>1</sup>Beihang University &nbsp;·&nbsp;
+      <sup>2</sup>City University of Macau &nbsp;·&nbsp;
+      <sup>3</sup>Beijing Normal University &nbsp;·&nbsp;
+      <sup>4</sup>Minzu University of China &nbsp;·&nbsp;
+      <sup>5</sup>Mohamed bin Zayed University of Artificial Intelligence
+    </div>
+    <div class="hero-notes" data-i18n="hero_notes">
+      * Equal contribution &nbsp;&nbsp;·&nbsp;&nbsp; &#9993; Corresponding authors
+    </div>
+
+    <div class="cta-pills">
+      <a class="cta-pill primary" href="#results" data-i18n="cta_results">Key Results</a>
+      <a class="cta-pill secondary" href="#method" data-i18n="cta_method">Framework</a>
+      <span class="cta-pill soon" data-i18n="cta_paper">Paper (arXiv Updating)</span>
+      <span class="cta-pill soon" data-i18n="cta_code">Code &amp; CineKite-1M (Coming Soon)</span>
+      <a class="cta-pill secondary" href="#citation" data-i18n="cta_bib">BibTeX</a>
+    </div>
+
+    <div class="tldr-box">
+      <p class="tldr-lead" data-i18n-html="hero_motivation">
+        Imagine simply telling your camera drone, <em>“Pull back, then arc around me to reveal the coast”</em>—and continuing to walk, turn, or accelerate along an unscripted path while it films you autonomously. Real-world embodied cinematography exposes a core tension between <strong>shot progress</strong> and <strong>real-time correction</strong>: open-loop planners lose unscripted moving subjects, while numeric-goal controllers require hand-tuned 3D coordinates and stall whenever directing intent changes mid-shot. <strong>HeyCine</strong> resolves this in <strong>camera–subject relation space</strong>—turning plain language and live onboard vision into smooth, invariant-preserving flight that adapts seamlessly across unreset mid-shot switches.
+      </p>
+      <div class="feature-pillars">
+        <div class="pillar">
+          <div class="pillar-tag" data-i18n="p1_tag">01 · Visual Progress</div>
+          <div class="pillar-title" data-i18n="p1_t">Progress-Grounded Relation Planning</div>
+          <p class="pillar-desc" data-i18n="p1_d">Conditions flow-matching planning on visual change since stage onset rather than elapsed time, preventing premature stopping under platform lag.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-tag" data-i18n="p2_tag">02 · Geometric Locks</div>
+          <div class="pillar-title" data-i18n="p2_t">Invariant-Preserving Grounding</div>
+          <p class="pillar-desc" data-i18n="p2_d">Re-anchors short-horizon plans to live views and geometrically locks uncommanded radius and height axes to eliminate cross-axis drift.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-tag" data-i18n="p3_tag">03 · Unreset Switches</div>
+          <div class="pillar-title" data-i18n="p3_t">Decoupled Reflex &amp; Gaze Control</div>
+          <p class="pillar-desc" data-i18n="p3_d">A recovery-trained residual airframe reflex paired with fast optical gaze servoing absorbs abrupt mid-shot switches while keeping the subject framed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="teaser">
+  <div class="container">
+    <div class="figure-card">
+      <img src="assets/teaser.jpg" alt="HeyCine Teaser: Language-directed embodied cinematography of a moving subject">
+      <p class="figure-caption" data-i18n-html="teaser_cap">
+        <strong>Language-directed embodied cinematography of a moving subject.</strong> Given plain-language directives such as <em>“Pull back, then arc around me to reveal the coast”</em>, <strong>HeyCine</strong> continuously reshapes its 3D flight path as the subject moves along an unpredicted trail—coordinating 2D framing, standoff distance, relative height, and azimuthal viewpoint online without state resets.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="alt-bg" id="demos">
+  <div class="container">
+    <div class="reel-card">
+      <div class="reel-top">
+        <span class="reel-pill" data-i18n="reel_pill">1080p / 720p @ 30 FPS Closed-Loop Video Reel · Uploading Soon</span>
+      </div>
+      <h3 data-i18n="reel_title">High-Definition Closed-Loop Showcase Coming Shortly</h3>
+      <p data-i18n="reel_desc">
+        We are rendering a dedicated high-definition widescreen showcase covering diverse shot grammars, dual-coupled motions, unreset mid-shot switches, and synchronized multi-baseline comparisons across unseen photorealistic scenes.
+      </p>
+      <div class="reel-grid">
+        <div class="reel-item">
+          <div class="r-num" data-i18n="r1_n">Track 01</div>
+          <div class="r-title" data-i18n="r1_t">Unreset Mid-Shot Switches</div>
+          <p class="r-desc" data-i18n="r1_d">Continuous 24 s three-stage directing (Dolly → Crane → Recompose, reverse orbits, dual-axis transitions) with synchronized 3rd-person + ego views.</p>
+        </div>
+        <div class="reel-item">
+          <div class="r-num" data-i18n="r2_n">Track 02</div>
+          <div class="r-title" data-i18n="r2_t">35-Category Shot Grammar</div>
+          <p class="r-desc" data-i18n="r2_d">Pure 2D framing, height-locked dolly, radius-locked crane/orbit, and dual-coupled diagonal &amp; rising-spiral shots across unseen scenes.</p>
+        </div>
+        <div class="reel-item">
+          <div class="r-num" data-i18n="r3_n">Track 03</div>
+          <div class="r-title" data-i18n="r3_t">4-Way Baseline Comparisons</div>
+          <p class="r-desc" data-i18n="r3_d">Side-by-side closed-loop rollouts of HeyCine vs. Open-Loop Generators, 2D Servoing (HIEVT), and Numeric-Goal MPC (CineMPC*).</p>
+        </div>
+        <div class="reel-item">
+          <div class="r-num" data-i18n="r4_n">Track 04</div>
+          <div class="r-title" data-i18n="r4_t">Agile Outdoor &amp; Physics Sim</div>
+          <p class="r-desc" data-i18n="r4_d">High-speed outdoor sprinting/skiing tracks and PX4 + Gazebo 3-axis brushless gimbal flights under full rigid-body aerodynamics.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow" data-i18n="meth_eyebrow">Framework</div>
+      <h2 data-i18n="meth_title">Progress-Grounded Relational Control</h2>
+      <p data-i18n="meth_sub">HeyCine factorizes filming into five image-space visual relation channels across three rate-matched stages—separating shot progression from disturbance rejection.</p>
+    </div>
+
+    <div class="figure-card">
+      <img src="assets/architecture.png" alt="Overview of the HeyCine Progress-Grounded Relational Control architecture">
+    </div>
+
+    <div class="stage-grid">
+      <div class="stage-card">
+        <span class="stage-rate">Stage 1 · ~1 Hz</span>
+        <h4 data-i18n="s1_t">Vision-Language Relation Planner</h4>
+        <p data-i18n="s1_d">Fuses Qwen3-VL multimodal context with a coarse visual progress token comparing live and onset frames, applying scalar-time dropout and conditional flow matching to predict 3 s coupled relational deltas.</p>
+      </div>
+      <div class="stage-card">
+        <span class="stage-rate">Stage 2 · ~10 Hz</span>
+        <h4 data-i18n="s2_t">Invariant-Preserving Grounding</h4>
+        <p data-i18n="s2_d">Continuously re-anchors buffered plans to live observations, extracts far-secant 3D rates past startup lag, and applies closed-form geometric radius and height locks on uncommanded axes.</p>
+      </div>
+      <div class="stage-card">
+        <span class="stage-rate">Stage 3 · ~10 Hz / ~30 Hz</span>
+        <h4 data-i18n="s3_t">Decoupled Reflex &amp; Optical Gaze</h4>
+        <p data-i18n="s3_d">A DAgger transition-recovery GRU residual reflex refines airframe velocity commands across off-nominal switch states, decoupled from a fast 30 Hz optical gimbal pitch servo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt-bg" id="dataset">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow" data-i18n="data_eyebrow">Dataset &amp; Benchmark</div>
+      <h2 data-i18n="data_title">CineKite-1M &amp; the 35-Category CineKite Benchmark</h2>
+      <p data-i18n="data_sub">Automated closed-loop data generation and verification over photorealistic UnrealZoo scenes with unscripted moving actors.</p>
+    </div>
+
+    <div class="data-split">
+      <div class="figure-card" style="padding:14px;">
+        <img src="assets/data_engine.png" alt="CineKite-1M automated data collection and enrichment pipeline">
+      </div>
+      <div class="data-points">
+        <div class="data-point">
+          <h4 data-i18n="d1_t">28 Flight Hours · 810K+ Verified Clips</h4>
+          <p data-i18n="d1_d">Collected across 40+ photorealistic UE5 scenes with velocity-preserving mid-shot switches, logging synchronized 1024×1024 ego-RGB, 6-DoF poses, relations, and teacher controls at 10 Hz.</p>
+        </div>
+        <div class="data-point">
+          <h4 data-i18n="d2_t">Two-Stage Geometric + VLM Verification</h4>
+          <p data-i18n="d2_d">Deterministic geometric gating filters target loss, collisions, and invariant drift; Qwen2.5-VL-72B cross-verifies motion polarity and rewrites passed episodes into naturalistic directing instructions without leaking numeric targets.</p>
+        </div>
+        <div class="data-point">
+          <h4 data-i18n="d3_t">35-Category Principled Shot Taxonomy</h4>
+          <p data-i18n="d3_d">Spans four cinematographic factors (composition, distance, height, orbit) partitioned into 5 2D Framing tasks, 18 Single-Motion pairs, and 12 Dual-Coupled combinations evaluated across 14 unseen scenes.</p>
+        </div>
+        <div class="data-point">
+          <h4 data-i18n="d4_t">Unified Active &amp; Invariant Metrics</h4>
+          <p data-i18n="d4_d">Evaluates closed-loop rollouts without a fixed 3D reference path via Direction Consistency (Ax. Dir), Active Completion, Cross-Axis Preservation, Tracking, Translational Jerk, and Angular Acceleration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow" data-i18n="res_eyebrow">Experimental Results</div>
+      <h2 data-i18n="res_title">Closed-Loop Evaluation on CineKite-Single &amp; CineKite-Switch</h2>
+      <p data-i18n="res_sub">Across 14 unseen scenes, language-only HeyCine reaches 97.2% direction consistency on single shots with 11–21× lower jerk than privileged numeric-goal controllers, and outperforms numeric-goal MPC across all six metrics under mid-shot switches.</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-suite="single" type="button" data-i18n="tab_single">(a) CineKite-Single (12 s Single-Stage)</button>
+      <button class="tab-btn" data-suite="switch" type="button" data-i18n="tab_switch">(b) CineKite-Switch (24 s Unreset 3-Stage)</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Paradigm</th>
+            <th>Method</th>
+            <th>Target Spec.</th>
+            <th class="num">Ax. Dir ↑</th>
+            <th class="num">Completion ↑</th>
+            <th class="num">Preservation ↑</th>
+            <th class="num">Tracking ↑</th>
+            <th class="num">Jerk (m/s³) ↓</th>
+            <th class="num">Ang. Acc (°/s²) ↓</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+    </div>
+    <p class="table-note" data-i18n="table_note">
+      Bold / underline denote best / second-best among non-privileged language-directed methods. Gray rows (*) denote privileged controllers requiring oracle numeric stage targets and 3D metric depth.
+    </p>
+
+    <div class="figure-card" style="margin-top: 28px;">
+      <img src="assets/orbit_comparison.png" alt="Qualitative comparison around an unscripted moving subject across all eight methods">
+      <p class="figure-caption" data-i18n-html="orbit_cap">
+        <strong>Single-episode qualitative comparison around an unscripted moving subject.</strong> Counterclockwise orbit at fixed standoff and height: open-loop generators stall, freeze, or lose the walker; 2D servoing (HIEVT) stalls on 3D progression; numeric-goal CineMPC* spirals outward with high actuation chatter; <strong>HeyCine</strong> sweeps a smooth, locked arc around the moving walker.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="alt-bg" id="citation">
+  <div class="container narrow">
+    <div class="sec-header" style="margin-bottom: 20px;">
+      <div class="sec-eyebrow">Citation</div>
+      <h2 style="font-size: 24px;">BibTeX</h2>
+    </div>
+    <div class="bibtex-box">
+      <button class="copy-btn" id="copyBibtex" type="button">Copy BibTeX</button>
+<pre id="bibtexText" style="margin:0;white-space:pre-wrap;">@article{wu2026heycine,
+  title   = {HeyCine: Language-Directed Embodied Cinematography via Progress-Grounded Relational Control},
+  author  = {Wu, Kui and Guo, Beiyu and Lin, Peijin and Yang, Fuyuan and Liu, Haijun and Wang, Siwen and Li, Zhoujun and Chen, Hao and Zhong, Fangwei},
+  journal = {arXiv preprint},
+  year    = {2026},
+  url     = {https://heycine.github.io/}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span data-i18n="footer_text">HeyCine: Language-Directed Embodied Cinematography via Progress-Grounded Relational Control</span>
+  </div>
+</footer>
+
+<script>
+const TABLES = {
+  single: [
+    { p: "Open-Loop Generators", m: "CCD", s: "Language", d: "56.1%", c: "8.8", pr: "47.4", tr: "41.8", j: "1.6", a: "11.1", jCls: "second", aCls: "second" },
+    { p: "Open-Loop Generators", m: "GenDoP", s: "Language", d: "51.8%", c: "−2.9", pr: "53.2", tr: "53.2", j: "0.3", a: "6.8", jCls: "best", aCls: "best" },
+    { p: "Open-Loop Generators", m: "CineGEN", s: "Language", d: "46.6%", c: "−5.8", pr: "32.9", tr: "40.7", j: "228.9", a: "397.1" },
+    { p: "Open-Loop Generators", m: "TKCAM", s: "Language", d: "57.9%", c: "12.3", pr: "25.5", tr: "45.3", j: "5.2", a: "157.2", dCls: "second", cCls: "second" },
+    { p: "Closed-Loop Controllers", m: "HIEVT", s: "Language", d: "49.4%", c: "10.4", pr: "56.8", tr: "57.2", j: "22.8", a: "50.3", prCls: "second", trCls: "second" },
+    { p: "Closed-Loop Controllers", m: "CineMPC*", s: "Numeric Goal*", d: "96.9%", c: "94.3", pr: "86.5", tr: "81.5", j: "55.4", a: "134.5", priv: true },
+    { p: "Closed-Loop Controllers", m: "WHAM + PID*", s: "Numeric Goal*", d: "100.0%", c: "98.8", pr: "74.0", tr: "72.3", j: "29.4", a: "11.4", priv: true },
+    { p: "Relational Control (Ours)", m: "HeyCine", s: "Language", d: "97.2%", c: "82.4", pr: "66.5", tr: "69.2", j: "2.7", a: "12.8", ours: true, dCls: "best", cCls: "best", prCls: "best", trCls: "best" }
+  ],
+  switch: [
+    { p: "Open-Loop Generators", m: "CCD", s: "Language", d: "48.3%", c: "−5.7", pr: "41.0", tr: "43.1", j: "10.0", a: "13.8", aCls: "second" },
+    { p: "Open-Loop Generators", m: "GenDoP", s: "Language", d: "31.5%", c: "−10.4", pr: "49.6", tr: "49.8", j: "0.4", a: "11.8", jCls: "best", aCls: "best" },
+    { p: "Open-Loop Generators", m: "CineGEN", s: "Language", d: "43.1%", c: "−23.3", pr: "19.9", tr: "43.3", j: "101.3", a: "368.9" },
+    { p: "Open-Loop Generators", m: "TKCAM", s: "Language", d: "40.0%", c: "−12.3", pr: "23.7", tr: "15.7", j: "26.3", a: "294.6" },
+    { p: "Closed-Loop Controllers", m: "HIEVT", s: "Language", d: "50.9%", c: "13.8", pr: "55.4", tr: "56.8", j: "26.9", a: "67.1", dCls: "second", cCls: "second", prCls: "second", trCls: "second" },
+    { p: "Closed-Loop Controllers", m: "CineMPC*", s: "Numeric Goal*", d: "70.7%", c: "32.1", pr: "71.8", tr: "67.6", j: "70.9", a: "164.1", priv: true },
+    { p: "Closed-Loop Controllers", m: "WHAM + PID*", s: "Numeric Goal*", d: "100.0%", c: "98.9", pr: "91.5", tr: "81.7", j: "0.6", a: "4.9", priv: true },
+    { p: "Relational Control (Ours)", m: "HeyCine", s: "Language", d: "96.5%", c: "83.7", pr: "76.5", tr: "73.0", j: "4.4", a: "18.7", ours: true, dCls: "best", cCls: "best", prCls: "best", trCls: "best", jCls: "second" }
+  ]
+};
+
+const I18N = {
+  en: {
+    nav_teaser: "Teaser", nav_demos: "Video Reel", nav_method: "Method", nav_dataset: "CineKite-1M", nav_results: "Results", nav_bib: "BibTeX",
+    hero_pill: "Embodied Cinematography · Progress-Grounded Relational Control",
+    hero_title: "Language-Directed Embodied Cinematography via Progress-Grounded Relational Control",
+    hero_notes: "* Equal contribution   ·   ✉ Corresponding authors",
+    cta_results: "Key Results", cta_method: "Framework", cta_paper: "Paper (arXiv Updating)", cta_code: "Code & CineKite-1M (Coming Soon)", cta_bib: "BibTeX",
+    hero_motivation: "Imagine simply telling your camera drone, <em>“Pull back, then arc around me to reveal the coast”</em>—and continuing to walk, turn, or accelerate along an unscripted path while it films you autonomously. Real-world embodied cinematography exposes a core tension between <strong>shot progress</strong> and <strong>real-time correction</strong>: open-loop planners lose unscripted moving subjects, while numeric-goal controllers require hand-tuned 3D coordinates and stall whenever directing intent changes mid-shot. <strong>HeyCine</strong> resolves this in <strong>camera–subject relation space</strong>—turning plain language and live onboard vision into smooth, invariant-preserving flight that adapts seamlessly across unreset mid-shot switches.",
+    p1_tag: "01 · Visual Progress", p1_t: "Progress-Grounded Relation Planning", p1_d: "Conditions flow-matching planning on visual change since stage onset rather than elapsed time, preventing premature stopping under platform lag.",
+    p2_tag: "02 · Geometric Locks", p2_t: "Invariant-Preserving Grounding", p2_d: "Re-anchors short-horizon plans to live views and geometrically locks uncommanded radius and height axes to eliminate cross-axis drift.",
+    p3_tag: "03 · Unreset Switches", p3_t: "Decoupled Reflex & Gaze Control", p3_d: "A recovery-trained residual airframe reflex paired with fast optical gaze servoing absorbs abrupt mid-shot switches while keeping the subject framed.",
+    teaser_cap: "<strong>Language-directed embodied cinematography of a moving subject.</strong> Given plain-language directives such as <em>“Pull back, then arc around me to reveal the coast”</em>, <strong>HeyCine</strong> continuously reshapes its 3D flight path as the subject moves along an unpredicted trail—coordinating 2D framing, standoff distance, relative height, and azimuthal viewpoint online without state resets.",
+    reel_pill: "1080p / 720p @ 30 FPS Closed-Loop Video Reel · Uploading Soon",
+    reel_title: "High-Definition Closed-Loop Showcase Coming Shortly",
+    reel_desc: "We are rendering a dedicated high-definition widescreen showcase covering diverse shot grammars, dual-coupled motions, unreset mid-shot switches, and synchronized multi-baseline comparisons across unseen photorealistic scenes.",
+    r1_n: "Track 01", r1_t: "Unreset Mid-Shot Switches", r1_d: "Continuous 24 s three-stage directing (Dolly → Crane → Recompose, reverse orbits, dual-axis transitions) with synchronized 3rd-person + ego views.",
+    r2_n: "Track 02", r2_t: "35-Category Shot Grammar", r2_d: "Pure 2D framing, height-locked dolly, radius-locked crane/orbit, and dual-coupled diagonal & rising-spiral shots across unseen scenes.",
+    r3_n: "Track 03", r3_t: "4-Way Baseline Comparisons", r3_d: "Side-by-side closed-loop rollouts of HeyCine vs. Open-Loop Generators, 2D Servoing (HIEVT), and Numeric-Goal MPC (CineMPC*).",
+    r4_n: "Track 04", r4_t: "Agile Outdoor & Physics Sim", r4_d: "High-speed outdoor sprinting/skiing tracks and PX4 + Gazebo 3-axis brushless gimbal flights under full rigid-body aerodynamics.",
+    meth_eyebrow: "Framework", meth_title: "Progress-Grounded Relational Control", meth_sub: "HeyCine factorizes filming into five image-space visual relation channels across three rate-matched stages—separating shot progression from disturbance rejection.",
+    s1_t: "Vision-Language Relation Planner", s1_d: "Fuses Qwen3-VL multimodal context with a coarse visual progress token comparing live and onset frames, applying scalar-time dropout and conditional flow matching to predict 3 s coupled relational deltas.",
+    s2_t: "Invariant-Preserving Grounding", s2_d: "Continuously re-anchors buffered plans to live observations, extracts far-secant 3D rates past startup lag, and applies closed-form geometric radius and height locks on uncommanded axes.",
+    s3_t: "Decoupled Reflex & Optical Gaze", s3_d: "A DAgger transition-recovery GRU residual reflex refines airframe velocity commands across off-nominal switch states, decoupled from a fast 30 Hz optical gimbal pitch servo.",
+    data_eyebrow: "Dataset & Benchmark", data_title: "CineKite-1M & the 35-Category CineKite Benchmark", data_sub: "Automated closed-loop data generation and verification over photorealistic UnrealZoo scenes with unscripted moving actors.",
+    d1_t: "28 Flight Hours · 810K+ Verified Clips", d1_d: "Collected across 40+ photorealistic UE5 scenes with velocity-preserving mid-shot switches, logging synchronized 1024×1024 ego-RGB, 6-DoF poses, relations, and teacher controls at 10 Hz.",
+    d2_t: "Two-Stage Geometric + VLM Verification", d2_d: "Deterministic geometric gating filters target loss, collisions, and invariant drift; Qwen2.5-VL-72B cross-verifies motion polarity and rewrites passed episodes into naturalistic directing instructions without leaking numeric targets.",
+    d3_t: "35-Category Principled Shot Taxonomy", d3_d: "Spans four cinematographic factors (composition, distance, height, orbit) partitioned into 5 2D Framing tasks, 18 Single-Motion pairs, and 12 Dual-Coupled combinations evaluated across 14 unseen scenes.",
+    d4_t: "Unified Active & Invariant Metrics", d4_d: "Evaluates closed-loop rollouts without a fixed 3D reference path via Direction Consistency (Ax. Dir), Active Completion, Cross-Axis Preservation, Tracking, Translational Jerk, and Angular Acceleration.",
+    res_eyebrow: "Experimental Results", res_title: "Closed-Loop Evaluation on CineKite-Single & CineKite-Switch", res_sub: "Across 14 unseen scenes, language-only HeyCine reaches 97.2% direction consistency on single shots with 11–21× lower jerk than privileged numeric-goal controllers, and outperforms numeric-goal MPC across all six metrics under mid-shot switches.",
+    tab_single: "(a) CineKite-Single (12 s Single-Stage)", tab_switch: "(b) CineKite-Switch (24 s Unreset 3-Stage)",
+    table_note: "Bold / underline denote best / second-best among non-privileged language-directed methods. Gray rows (*) denote privileged controllers requiring oracle numeric stage targets and 3D metric depth.",
+    orbit_cap: "<strong>Single-episode qualitative comparison around an unscripted moving subject.</strong> Counterclockwise orbit at fixed standoff and height: open-loop generators stall, freeze, or lose the walker; 2D servoing (HIEVT) stalls on 3D progression; numeric-goal CineMPC* spirals outward with high actuation chatter; <strong>HeyCine</strong> sweeps a smooth, locked arc around the moving walker.",
+    footer_text: "HeyCine: Language-Directed Embodied Cinematography via Progress-Grounded Relational Control"
+  },
+  zh: {
+    nav_teaser: "概念图", nav_demos: "视频演示", nav_method: "方法框架", nav_dataset: "数据集", nav_results: "实验结果", nav_bib: "引用",
+    hero_pill: "具身电影摄影 · 基于视觉进度锚定的关系空间控制",
+    hero_title: "Language-Directed Embodied Cinematography via Progress-Grounded Relational Control",
+    hero_notes: "* 共同第一作者   ·   ✉ 共同通讯作者",
+    cta_results: "核心实验结果", cta_method: "方法架构", cta_paper: "论文 (arXiv 更新中)", cta_code: "代码与 CineKite-1M (即将开源)", cta_bib: "BibTeX",
+    hero_motivation: "想象你只需对无人机说一句<em>“先拉远，再绕着我环飞把海岸远景展现出来”</em>，随后自由行走、转弯或变速，相机便能自主为你拍出电影感长镜头。真实物理世界中的具身摄影面临着<strong>运镜推进</strong>与<strong>实时纠偏</strong>的深层矛盾：开环规划器容易跟丢不可预测的运动主体，而数值目标控制器既需要手工标定三维坐标，又会在中途切换意图时停滞失控。<strong>HeyCine</strong> 直接在<strong>相机–主体关系空间</strong>求解这一问题——仅凭自然语言与机载实时视觉，即可实现平滑、跨轴不漂移、且支持中途无重置丝滑切镜的闭环自主拍摄。",
+    p1_tag: "01 · 视觉进度锚定", p1_t: "基于视觉进度的关系规划", p1_d: "以阶段起点至今的视觉变化而非流逝时间为条件进行流匹配规划，避免飞行滞后引发的提前停滞。",
+    p2_tag: "02 · 几何不变量锁定", p2_t: "保不变量的实时轨迹落地", p2_d: "将短时域规划持续重锚定到当前观测，并对未指令的视距与高度轴施加几何锁定，消除跨轴漂移。",
+    p3_tag: "03 · 无重置中途切镜", p3_t: "解耦机身反射与光学凝视控制", p3_d: "经恢复轨迹训练的残差飞行反射层与高速光学云台解耦协作，从容吸收中途突变指令下的惯性与速度切换。",
+    teaser_cap: "<strong>面向不可预测运动主体的自然语言具身摄影。</strong>仅输入<em>“拉远并环绕主体揭示海岸”</em>等自然语言指令，<strong>HeyCine</strong> 即可随人物自由移动持续在线重塑三维轨迹，同步协调二维构图、视距、相对高度与环绕方位角，无需状态重置。",
+    reel_pill: "1080p / 720p @ 30 FPS 闭环高清演示视频 · 正在渲染上传",
+    reel_title: "高清宽屏闭环演示视频即将上线",
+    reel_desc: "我们正在为本主页专门采集 16:9 纯净高清闭环演示视频，系统呈现 35 类运镜多样性、双轴耦合、无重置中途切镜以及多基线四宫格同步对比。",
+    r1_n: "板块 01", r1_t: "无重置中途连续切镜", r1_d: "24 秒三段式连续导演指令（推拉→升降→三分构图、反向急转环绕等），附第三人称轨迹 + 机载成片双视角。",
+    r2_n: "板块 02", r2_t: "35 类运镜语法与双轴耦合", r2_d: "覆盖纯二维构图、保高推拉、保距升降/环绕以及斜向推近、螺旋拉升等双轴耦合镜头。",
+    r3_n: "板块 03", r3_t: "多基线四宫格同步对比", r3_d: "同场景同人物轨迹下 HeyCine 与开环生成器、2D 伺服 (HIEVT) 及数值 MPC (CineMPC*) 实时对比。",
+    r4_n: "板块 04", r4_t: "高速户外与物理飞控泛化", r4_d: "覆盖高速户外冲刺/高山滑雪追拍，以及 PX4 + Gazebo 250 Hz 三轴机械云台物理闭环实飞。",
+    meth_eyebrow: "方法框架", meth_title: "基于视觉进度锚定的关系空间控制", meth_sub: "HeyCine 将拍摄分解为 5 维图像空间视觉关系通道与三个频率匹配的阶段，彻底解耦运镜推进与扰动抑制。",
+    s1_t: "视觉–语言关系规划器", s1_d: "融合 Qwen3-VL 多模态上下文与对比当前帧和起点帧的粗粒度视觉进度 Token，结合标量时间 Dropout 与条件流匹配并行生成 3 秒关系变化轨迹。",
+    s2_t: "保不变量轨迹落地层", s2_d: "在 1 Hz 规划间隙以 10 Hz 将缓冲规划持续重锚定到实时观测，提取跳过启动滞后的远端割线速率，并对非指令轴施加闭式半径锁与高度锁。",
+    s3_t: "解耦残差反射与光学凝视", s3_d: "基于 DAgger 过渡恢复数据训练的 GRU 残差反射网络平稳吸收切镜后的非标称动量，与 30 Hz 光学云台俯仰伺服解耦运行。",
+    data_eyebrow: "数据集与评测基准", data_title: "CineKite-1M 数据集与 35 类 CineKite 评测基准", data_sub: "基于 UnrealZoo 构建全自动闭环采集与双重验证管线，面向无脚本动态行走人物。",
+    d1_t: "28 小时飞行 · 81 万+ 验证片段", d1_d: "覆盖 40+ 写实 UE5 场景与保留速度的中途切镜调度，以 10 Hz 同步采集 1024×1024 机载图像、6-DoF 位姿、视觉关系与专家动作。",
+    d2_t: "几何门控 + VLM 视频双重验证", d2_d: "确定性几何门控筛除丢目标、碰撞与过量漂移；Qwen2.5-VL-72B 校验运动极性，并将通过片段改写为结合场景地标的自然导演指令。",
+    d3_t: "35 类系统化摄影语法分类", d3_d: "横跨构图、距离、高度、环绕四大因素，划分为 5 类二维构图、18 类单轴运镜与 12 类双轴耦合，在 14 个未见场景闭环测试。",
+    d4_t: "统一的活跃轴与不变量评测指标", d4_d: "在无固定 3D 参考路径条件下，通过方向一致性、活跃轴完成度、跨轴保持度、全程跟踪度及加加速度/角加速度全面评估闭环表现。",
+    res_eyebrow: "实验结果", res_title: "CineKite-Single 与 CineKite-Switch 闭环评测", res_sub: "在 14 个未见场景中，纯语言驱动的 HeyCine 单阶段方向一致性达 97.2%，加加速度比特权数值控制器低 11–21 倍；在中途切镜下全部 6 项指标超越特权 CineMPC*。",
+    tab_single: "(a) CineKite-Single（12 秒单阶段）", tab_switch: "(b) CineKite-Switch（24 秒无重置三阶段切镜）",
+    table_note: "加粗 / 下划线表示非特权语言方法中的第一 / 第二名。灰色行 (*) 为需要精确数值阶段目标与 3D 度量深度的特权控制器。",
+    orbit_cap: "<strong>未脚本运动主体单回合定性对比。</strong>固定视距与高度的逆时针环绕任务：开环生成器原地停滞或跟丢主体；2D 伺服 (HIEVT) 难以推进三维运镜；数值目标 CineMPC* 产生剧烈抖动并径向外飘；<strong>HeyCine</strong> 紧贴锁定圆弧平滑推进。",
+    footer_text: "HeyCine: Language-Directed Embodied Cinematography via Progress-Grounded Relational Control"
+  }
+};
+
+let lang = "en";
+let activeSuite = "single";
+
+function applyI18n() {
+  const dict = I18N[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k]) el.textContent = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const k = el.getAttribute("data-i18n-html");
+    if (dict[k]) el.innerHTML = dict[k];
+  });
+}
+
+function renderTable() {
+  const rows = TABLES[activeSuite];
+  const cell = (val, cls) => cls ? `<span class="${cls}">${val}</span>` : val;
+  document.getElementById("resultsBody").innerHTML = rows.map((r) => `
+    <tr class="${r.priv ? "priv" : r.ours ? "ours" : ""}">
+      <td>${r.p}</td>
+      <td>${r.m}</td>
+      <td>${r.s}</td>
+      <td class="num">${cell(r.d, r.dCls)}</td>
+      <td class="num">${cell(r.c, r.cCls)}</td>
+      <td class="num">${cell(r.pr, r.prCls)}</td>
+      <td class="num">${cell(r.tr, r.trCls)}</td>
+      <td class="num">${cell(r.j, r.jCls)}</td>
+      <td class="num">${cell(r.a, r.aCls)}</td>
+    </tr>
+  `).join("");
+}
+
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    activeSuite = btn.getAttribute("data-suite");
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderTable();
+  });
+});
+
+document.getElementById("langToggle").addEventListener("click", () => {
+  lang = lang === "en" ? "zh" : "en";
+  applyI18n();
+});
+
+document.getElementById("copyBibtex").addEventListener("click", () => {
+  const txt = document.getElementById("bibtexText").textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = document.getElementById("copyBibtex");
+    btn.textContent = "Copied ✓";
+    setTimeout(() => { btn.textContent = "Copy BibTeX"; }, 1800);
+  });
+});
+
+applyI18n();
+renderTable();
+</script>
+</body>
+</html>
