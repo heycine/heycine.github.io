@@ -931,39 +931,36 @@
       <a class="cta-pill secondary" href="#citation" data-i18n="cta_bib">BibTeX</a>
     </div>
 
-    <div class="tldr-box">
-      <p class="tldr-lead" data-i18n-html="hero_motivation">
-        Imagine simply telling your camera drone, <em>“Pull back, then arc around me to reveal the lake”</em>—and continuing to walk, turn, or accelerate along an unscripted path while it films you autonomously. Real-world embodied cinematography exposes a core tension between <strong>shot progress</strong> and <strong>real-time correction</strong>: open-loop planners lose unscripted moving subjects, while numeric-goal controllers require hand-tuned 3D coordinates and stall whenever directing intent changes mid-shot. <strong>HeyCine</strong> resolves this in <strong>camera–subject relation space</strong>—turning plain language and live onboard vision into smooth, invariant-preserving flight that adapts seamlessly across unreset mid-shot switches.
-      </p>
-      <div class="feature-pillars">
-        <div class="pillar">
-          <div class="pillar-tag" data-i18n="p1_tag">01 · Visual Progress</div>
-          <div class="pillar-title" data-i18n="p1_t">Progress-Grounded Relation Planning</div>
-          <p class="pillar-desc" data-i18n="p1_d">Conditions flow-matching planning on visual change since stage onset rather than elapsed time, preventing premature stopping under platform lag.</p>
-        </div>
-        <div class="pillar">
-          <div class="pillar-tag" data-i18n="p2_tag">02 · Geometric Locks</div>
-          <div class="pillar-title" data-i18n="p2_t">Invariant-Preserving Grounding</div>
-          <p class="pillar-desc" data-i18n="p2_d">Re-anchors short-horizon plans to live views and geometrically locks uncommanded radius and height axes to eliminate cross-axis drift.</p>
-        </div>
-        <div class="pillar">
-          <div class="pillar-tag" data-i18n="p3_tag">03 · Unreset Switches</div>
-          <div class="pillar-title" data-i18n="p3_t">Decoupled Reflex &amp; Gaze Control</div>
-          <p class="pillar-desc" data-i18n="p3_d">A recovery-trained residual airframe reflex paired with fast optical gaze servoing absorbs abrupt mid-shot switches while keeping the subject framed.</p>
-        </div>
-      </div>
+    <div class="figure-card" style="margin: 26px auto 0; max-width: 1060px; padding: 12px;">
+      <img src="assets/teaser.jpg?v=20261219c" alt="HeyCine Teaser: Language-directed embodied cinematography of a moving subject">
     </div>
   </div>
 </header>
 
-<!-- Teaser Concept Figure -->
-<section id="overview">
+<!-- Concise Overview Below Teaser -->
+<section id="overview" style="padding: 40px 0;">
   <div class="container">
-    <div class="figure-card">
-      <img src="assets/teaser.jpg?v=20261219c" alt="HeyCine Teaser: Language-directed embodied cinematography of a moving subject">
-      <p class="figure-caption" data-i18n-html="teaser_cap">
-        <strong>Language-directed embodied cinematography of a moving subject.</strong> Given plain-language directives such as <em>“Pull back, then arc around me to reveal the coast”</em>, <strong>HeyCine</strong> continuously reshapes its 3D flight path as the subject moves along an unpredicted trail—coordinating 2D framing, standoff distance, relative height, and azimuthal viewpoint online without state resets.
+    <div class="tldr-box" style="margin-top: 0;">
+      <p class="tldr-lead" data-i18n-html="hero_motivation">
+        Tell your camera drone <em>“Pull back, then arc around me to reveal the coast”</em>—and keep walking, turning, or accelerating freely. <strong>HeyCine</strong> plans and controls flight directly in <strong>camera–subject relation space</strong>, turning plain language and onboard vision into smooth, invariant-preserving cinematography that adapts seamlessly across unreset mid-shot switches.
       </p>
+      <div class="feature-pillars">
+        <div class="pillar">
+          <div class="pillar-tag" data-i18n="p1_tag">01 · Visual Progress</div>
+          <div class="pillar-title" data-i18n="p1_t">Progress-Grounded Planning</div>
+          <p class="pillar-desc" data-i18n="p1_d">Tracks visual progress rather than elapsed time, preventing stalls under platform lag.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-tag" data-i18n="p2_tag">02 · Geometric Locks</div>
+          <div class="pillar-title" data-i18n="p2_t">Invariant-Preserving Grounding</div>
+          <p class="pillar-desc" data-i18n="p2_d">Re-anchors plans to live views and locks uncommanded distance and height axes.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-tag" data-i18n="p3_tag">03 · Unreset Switches</div>
+          <div class="pillar-title" data-i18n="p3_t">Decoupled Reflex &amp; Gaze</div>
+          <p class="pillar-desc" data-i18n="p3_d">Absorbs abrupt mid-shot switches while keeping the moving subject framed.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1436,10 +1433,10 @@ const I18N = {
     cap3_num: "Act 03 · Beyond Walking", cap3_t: "Always With You in Motion",
     hero_vid_instr: "Continuous unscripted downhill take combining push-in, a full 360° clockwise orbit, and an overhead alpine reveal.",
     hero_vid_chip: "Alpine Ski",
-    hero_motivation: "Imagine simply telling your camera drone, <em>“Pull back, then arc around me to reveal the lake”</em>—and continuing to walk, turn, or accelerate along an unscripted path while it films you autonomously. Real-world embodied cinematography exposes a core tension between <strong>shot progress</strong> and <strong>real-time correction</strong>: open-loop planners lose unscripted moving subjects, while numeric-goal controllers require hand-tuned 3D coordinates and stall whenever directing intent changes mid-shot. <strong>HeyCine</strong> resolves this in <strong>camera–subject relation space</strong>—turning plain language and live onboard vision into smooth, invariant-preserving flight that adapts seamlessly across unreset mid-shot switches.",
-    p1_tag: "01 · Visual Progress", p1_t: "Progress-Grounded Relation Planning", p1_d: "Conditions flow-matching planning on visual change since stage onset rather than elapsed time, preventing premature stopping under platform lag.",
-    p2_tag: "02 · Geometric Locks", p2_t: "Invariant-Preserving Grounding", p2_d: "Re-anchors short-horizon plans to live views and geometrically locks uncommanded radius and height axes to eliminate cross-axis drift.",
-    p3_tag: "03 · Unreset Switches", p3_t: "Decoupled Reflex & Gaze Control", p3_d: "A recovery-trained residual airframe reflex paired with fast optical gaze servoing absorbs abrupt mid-shot switches while keeping the subject framed.",
+    hero_motivation: "Tell your camera drone <em>“Pull back, then arc around me to reveal the coast”</em>—and keep walking, turning, or accelerating freely. <strong>HeyCine</strong> plans and controls flight directly in <strong>camera–subject relation space</strong>, turning plain language and onboard vision into smooth, invariant-preserving cinematography that adapts seamlessly across unreset mid-shot switches.",
+    p1_tag: "01 · Visual Progress", p1_t: "Progress-Grounded Planning", p1_d: "Tracks visual progress rather than elapsed time, preventing stalls under platform lag.",
+    p2_tag: "02 · Geometric Locks", p2_t: "Invariant-Preserving Grounding", p2_d: "Re-anchors plans to live views and locks uncommanded distance and height axes.",
+    p3_tag: "03 · Unreset Switches", p3_t: "Decoupled Reflex & Gaze", p3_d: "Absorbs abrupt mid-shot switches while keeping the moving subject framed.",
     sw_eyebrow: "Act 02 · Live Mid-Flight Switching", sw_title: "Change Directing Intent Mid-Shot — Without Resetting",
     sw_hint: "Hover a scene to switch",
     gr_row1_t: "01A · Single-Factor Directives (Other Axes Locked)",
@@ -1482,10 +1479,10 @@ const I18N = {
     cap3_num: "第三幕 · 不止慢走", cap3_t: "随时随行，跟拍每一刻",
     hero_vid_instr: "集齐自然语言、无重置三段切镜、完整 360° 环绕与高速滑降的终极一镜到底实拍。",
     hero_vid_chip: "高山滑雪",
-    hero_motivation: "想象你只需对无人机说一句<em>“先拉远，再绕着我环飞把湖泊远景展现出来”</em>，随后自由行走、转弯或变速，相机便能自主为你拍出电影感长镜头。真实物理世界中的具身摄影面临着<strong>运镜推进</strong>与<strong>实时纠偏</strong>的深层矛盾：开环规划器容易跟丢不可预测的运动主体，而数值目标控制器既需要手工标定三维坐标，又会在中途切换意图时停滞失控。<strong>HeyCine</strong> 直接在<strong>相机–主体关系空间</strong>求解这一问题——仅凭自然语言与机载实时视觉，即可实现平滑、跨轴不漂移、且支持中途无重置丝滑切镜的闭环自主拍摄。",
-    p1_tag: "01 · 视觉进度锚定", p1_t: "基于视觉进度的关系规划", p1_d: "以阶段起点至今的视觉变化而非流逝时间为条件进行流匹配规划，避免飞行滞后引发的提前停滞。",
-    p2_tag: "02 · 几何不变量锁定", p2_t: "保不变量的实时轨迹落地", p2_d: "将短时域规划持续重锚定到当前观测，并对未指令的视距与高度轴施加几何锁定，消除跨轴漂移。",
-    p3_tag: "03 · 无重置中途切镜", p3_t: "解耦机身反射与光学凝视控制", p3_d: "经恢复轨迹训练的残差飞行反射层与高速光学云台解耦协作，从容吸收中途突变指令下的惯性与速度切换。",
+    hero_motivation: "只需对无人机说一句<em>“先拉远，再绕着我环飞把海岸露出来”</em>，随后自由行走、转弯或加速。<strong>HeyCine</strong> 直接在<strong>相机–主体关系空间</strong>进行规划与控制，仅凭自然语言与机载视觉即可完成平滑、锁轴不漂移、支持中途无重置切镜的闭环自主拍摄。",
+    p1_tag: "01 · 视觉进度", p1_t: "视觉进度关系规划", p1_d: "按视觉进展而非流逝时间推进运镜，避免滞后导致的提前停滞。",
+    p2_tag: "02 · 几何锁轴", p2_t: "保不变量轨迹落地", p2_d: "实时重锚定观测，并对未指令的视距与高度轴施加几何锁定。",
+    p3_tag: "03 · 无重置切镜", p3_t: "解耦反射与光学凝视", p3_d: "平稳吸收中途指令突变下的惯性切换，全程稳帧不丢目标。",
     sw_eyebrow: "第二幕 · 飞行中实时切换口令", sw_title: "中途临时改指令，机身零重置无缝切镜",
     sw_hint: "鼠标悬停切换场景",
     gr_row1_t: "01A · 单维度自然口令（非指令轴锁定）",
