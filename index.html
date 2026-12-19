@@ -110,7 +110,7 @@
 
   /* Hero */
   .hero {
-    padding: 54px 0 44px;
+    padding: 36px 0 40px;
     text-align: center;
     background: radial-gradient(ellipse 80% 60% at 50% 0%, #eff5ff 0%, #ffffff 74%);
     border-bottom: 1px solid var(--line);
@@ -119,21 +119,21 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 14px;
+    padding: 5px 14px;
     border-radius: 999px;
     background: var(--accent-soft);
     border: 1px solid #d0e2ff;
     color: #0043ce;
     font-size: 12.5px;
     font-weight: 600;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .hero h1 {
-    margin: 0 auto 14px;
+    margin: 0 auto 12px;
     max-width: 980px;
-    font-size: clamp(28px, 3.8vw, 45px);
+    font-size: clamp(28px, 3.6vw, 43px);
     font-weight: 800;
-    line-height: 1.16;
+    line-height: 1.15;
     letter-spacing: -0.03em;
   }
   .hero h1 .grad {
@@ -143,27 +143,57 @@
     color: transparent;
   }
   .hero-authors {
-    margin: 14px auto 6px;
-    max-width: 920px;
+    margin: 12px auto 8px;
+    max-width: 940px;
     font-size: 16px;
     font-weight: 500;
     color: var(--ink);
-    line-height: 1.8;
+    line-height: 1.75;
   }
   .hero-authors span { white-space: nowrap; }
   .hero-authors sup { font-size: 11px; color: var(--accent); margin-left: 1px; font-weight: 700; }
-  .hero-affils {
-    margin: 0 auto 6px;
-    max-width: 920px;
-    font-size: 13.5px;
-    color: var(--ink-soft);
-    line-height: 1.65;
+  .hero-affil-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 22px;
+    margin: 10px auto 10px;
+    max-width: 1080px;
   }
-  .hero-affils sup { font-size: 10.5px; color: var(--accent); margin-right: 2px; font-weight: 700; }
+  .affil-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: transform 0.16s ease, color 0.16s ease;
+  }
+  .affil-badge:hover {
+    transform: translateY(-1px);
+    color: var(--ink);
+  }
+  .affil-badge img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+  }
+  .affil-label {
+    white-space: nowrap;
+  }
+  .affil-label sup {
+    font-size: 10.5px;
+    color: var(--accent);
+    margin-right: 2px;
+    font-weight: 700;
+  }
   .hero-notes {
     font-size: 12.5px;
     color: var(--muted);
-    margin-bottom: 22px;
+    margin-bottom: 18px;
   }
 
   .cta-pills {
@@ -911,12 +941,27 @@
       <span>Hao Chen<sup>2,&#9993;</sup></span>,&nbsp;
       <span>Fangwei Zhong<sup>3,&#9993;</sup></span>
     </div>
-    <div class="hero-affils">
-      <sup>1</sup>Beihang University &nbsp;·&nbsp;
-      <sup>2</sup>City University of Macau &nbsp;·&nbsp;
-      <sup>3</sup>Beijing Normal University &nbsp;·&nbsp;
-      <sup>4</sup>Minzu University of China &nbsp;·&nbsp;
-      <sup>5</sup>Mohamed bin Zayed University of Artificial Intelligence
+    <div class="hero-affil-logos" aria-label="Affiliations">
+      <span class="affil-badge" title="Beihang University">
+        <img src="assets/logos/beihang.png?v=20261219d" alt="Beihang University">
+        <span class="affil-label"><sup>1</sup><span data-i18n="aff_1">Beihang University</span></span>
+      </span>
+      <span class="affil-badge" title="City University of Macau">
+        <img src="assets/logos/cityu_macau.png?v=20261219d" alt="City University of Macau">
+        <span class="affil-label"><sup>2</sup><span data-i18n="aff_2">City University of Macau</span></span>
+      </span>
+      <span class="affil-badge" title="Beijing Normal University">
+        <img src="assets/logos/bnu.png?v=20261219d" alt="Beijing Normal University">
+        <span class="affil-label"><sup>3</sup><span data-i18n="aff_3">Beijing Normal University</span></span>
+      </span>
+      <span class="affil-badge" title="Minzu University of China">
+        <img src="assets/logos/muc.png?v=20261219d" alt="Minzu University of China">
+        <span class="affil-label"><sup>4</sup><span data-i18n="aff_4">Minzu University of China</span></span>
+      </span>
+      <span class="affil-badge" title="Mohamed bin Zayed University of Artificial Intelligence">
+        <img src="assets/logos/mbzuai.png?v=20261219d" alt="Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)">
+        <span class="affil-label"><sup>5</sup><span data-i18n="aff_5">MBZUAI</span></span>
+      </span>
     </div>
     <div class="hero-notes" data-i18n="hero_notes">
       * Equal contribution &nbsp;&nbsp;·&nbsp;&nbsp; &#9993; Corresponding authors
@@ -931,8 +976,8 @@
       <a class="cta-pill secondary" href="#citation" data-i18n="cta_bib">BibTeX</a>
     </div>
 
-    <div class="figure-card" style="margin: 26px auto 0; max-width: 1060px; padding: 12px;">
-      <img src="assets/teaser.jpg?v=20261219c" alt="HeyCine Teaser: Language-directed embodied cinematography of a moving subject">
+    <div class="figure-card" style="margin: 22px auto 0; max-width: 1060px; padding: 10px;">
+      <img src="assets/teaser.jpg?v=20261219d" alt="HeyCine Teaser: Language-directed embodied cinematography of a moving subject">
     </div>
   </div>
 </header>
@@ -1424,6 +1469,11 @@ const I18N = {
     nav_results: "Results", nav_bib: "BibTeX",
     hero_pill: "Embodied Cinematography · Progress-Grounded Relational Control",
     hero_title: "Language-Directed Embodied Cinematography via Progress-Grounded Relational Control",
+    aff_1: "Beihang University",
+    aff_2: "City University of Macau",
+    aff_3: "Beijing Normal University",
+    aff_4: "Minzu University of China",
+    aff_5: "MBZUAI",
     hero_notes: "* Equal contribution   ·   ✉ Corresponding authors",
     cta_demos: "Watch Closed-Loop Demos", cta_results: "Key Results",
     cta_paper: "Paper (arXiv Submitted)", cta_code: "Code & CineKite-1M (Coming Soon)", cta_bib: "BibTeX",
@@ -1470,6 +1520,11 @@ const I18N = {
     nav_results: "实验结果", nav_bib: "引用",
     hero_pill: "具身电影摄影 · 基于视觉进度锚定的关系空间控制",
     hero_title: "Language-Directed Embodied Cinematography via Progress-Grounded Relational Control",
+    aff_1: "北京航空航天大学",
+    aff_2: "澳门城市大学",
+    aff_3: "北京师范大学",
+    aff_4: "中央民族大学",
+    aff_5: "MBZUAI",
     hero_notes: "* 共同第一作者   ·   ✉ 共同通讯作者",
     cta_demos: "观看高清闭环演示", cta_results: "核心实验结果",
     cta_paper: "论文 (已提交 arXiv)", cta_code: "代码与 CineKite-1M (即将开源)", cta_bib: "BibTeX",
