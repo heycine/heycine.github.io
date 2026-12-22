@@ -972,7 +972,10 @@
     </div>
 
     <div class="figure-card" style="margin: 22px auto 0; max-width: 1060px; padding: 10px;">
-      <img src="assets/teaser.jpg?v=20261219d" alt="HeyCine Teaser: Language-directed embodied cinematography of a moving subject">
+      <picture>
+        <source type="image/webp" srcset="assets/teaser.webp?v=20261221a">
+        <img src="assets/teaser.jpg?v=20261219d" decoding="async" alt="HeyCine Teaser: Language-directed embodied cinematography of a moving subject">
+      </picture>
     </div>
   </div>
 </header>
@@ -1077,7 +1080,7 @@
 
 
 
-<!-- Video Demonstrations: Clear 3-Act Story Progression (Act 1 Precision -> Act 2 Live Switching -> Act 3 High-Speed & Alpine Ski Climax) -->
+<!-- Video Demonstrations: Clear 3-Act Story Progression (Act 1 High-Speed & Alpine Ski Hook -> Act 2 Live Mid-Flight Switching -> Act 3 Diverse Shot Grammar) -->
 <section class="alt-bg" id="demos">
   <div class="container">
     <div class="sec-header" style="margin-bottom: 22px;">
@@ -1086,31 +1089,54 @@
     </div>
 
     <div class="cap-roadmap">
-      <a class="cap-step" href="#demos">
-        <div class="cap-num" data-i18n="cap1_num">Act 01 · Language to Motion</div>
-        <div class="cap-title" data-i18n="cap1_t">Single- &amp; Multi-Axis Precision</div>
+      <a class="cap-step" href="#generalization">
+        <div class="cap-num" data-i18n="cap1_num">Act 01 · Beyond Walking</div>
+        <div class="cap-title" data-i18n="cap1_t">Always With You in Motion</div>
       </a>
       <a class="cap-step" href="#switches">
         <div class="cap-num" data-i18n="cap2_num">Act 02 · Mid-Flight Directing</div>
         <div class="cap-title" data-i18n="cap2_t">Live Unreset Command Switching</div>
       </a>
-      <a class="cap-step" href="#generalization">
-        <div class="cap-num" data-i18n="cap3_num">Act 03 · Beyond Walking</div>
-        <div class="cap-title" data-i18n="cap3_t">Always With You in Motion</div>
+      <a class="cap-step" href="#grammar">
+        <div class="cap-num" data-i18n="cap3_num">Act 03 · Language to Motion</div>
+        <div class="cap-title" data-i18n="cap3_t">Single- &amp; Multi-Axis Precision</div>
       </a>
     </div>
 
-    <!-- Act 01: Natural-Language Single- & Multi-Axis Precision -->
-    <div id="grammar" style="padding-top: 8px;">
+    <!-- Act 01: Beyond Walking — Arctic Coast Sprint & Alpine Ski Multi-Stage Side-by-Side -->
+    <div id="generalization" style="padding-top: 8px;">
       <div class="grammar-group-head">
-        <span class="grammar-group-title" data-i18n="gr_row1_t">01A · Single-Factor Directives (Other Axes Locked)</span>
+        <span class="grammar-group-title" data-i18n="gen_title">Beyond Walking - Always With You in Motion</span>
       </div>
-      <div class="grammar-grid" id="grammarGridSingle"></div>
+      <div class="gen-grid">
+        <div class="video-card">
+          <div class="vc-media">
+            <video data-autoplay muted loop playsinline controls preload="none" poster="assets/videos/p1_sprint_arctic.webp?v=20261221a" data-src="assets/videos/p1_sprint_arctic.mp4?v=20261221a"></video>
+          </div>
+          <div class="vc-body">
+            <span class="vc-scene-tag" data-i18n="p1_scene">Arctic Coast · 2.0 m/s</span>
+            <h3 class="vc-title" data-i18n="p1_title">“Stay with him as he sprints across the coast and orbit clockwise.”</h3>
+          </div>
+        </div>
 
-      <div class="grammar-group-head second">
-        <span class="grammar-group-title" data-i18n="gr_row2_t">01B · Composed Multi-Factor Directives</span>
+        <div class="video-card" id="heroCmdHud">
+          <div class="vc-media">
+            <video id="heroVideo" data-autoplay muted loop playsinline controls preload="none" poster="assets/videos/hero_alpine_ski.webp?v=20261221a" data-src="assets/videos/hero_alpine_ski.mp4?v=20261221a"></video>
+          </div>
+          <div class="live-track-wrap" id="heroTrackWrap" style="margin-top:0; border-radius:0; height:4px;">
+            <div class="live-track-fill" id="heroTrackFill"></div>
+            <span class="live-track-notch" style="left: 21.3%;" title="Mid-shot switch"></span>
+            <span class="live-track-notch" style="left: 78.0%;" title="Mid-shot switch"></span>
+          </div>
+          <div class="vc-body">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+              <span class="vc-scene-tag" style="margin-bottom:0;" data-i18n="hero_vid_chip">Alpine Ski · 3-Stage Switch</span>
+              <span class="live-cmd-tag" id="heroCmdTag" style="font-size:10.5px; padding:2px 8px; border-radius:999px; background:rgba(37,99,235,0.1); color:#2563eb; font-weight:700;">LIVE · 1/3</span>
+            </div>
+            <h3 class="vc-title" id="heroCmdText">“Drop in behind the skier and push closer as they carve.”</h3>
+          </div>
+        </div>
       </div>
-      <div class="grammar-grid" id="grammarGridDual"></div>
     </div>
   </div>
 </section>
@@ -1131,85 +1157,39 @@
         <div class="live-cmd-hud" id="switchCmdHud">
           <span class="live-cmd-dot"></span>
           <span class="live-cmd-tag" id="switchCmdTag">LIVE · 1/3</span>
-          <span class="live-cmd-text" id="switchCmdText">“Move in closer as he walks across the dunes.”</span>
+          <span class="live-cmd-text" id="switchCmdText">“Move in closer as he walks across the sunlit sand toward the monument.”</span>
         </div>
       </div>
       <div class="switch-video-box">
-        <video id="switchVideo" autoplay muted loop playsinline controls preload="metadata"></video>
+        <video id="switchVideo" data-autoplay muted loop playsinline controls preload="none"></video>
       </div>
       <div class="live-track-wrap">
         <div class="live-track-fill" id="switchTrackFill"></div>
-        <span class="live-track-notch" style="left: 33.3%;" title="Switch at 7 s"></span>
-        <span class="live-track-notch" style="left: 66.7%;" title="Switch at 14 s"></span>
+        <span class="live-track-notch" id="switchNotch1" style="left: 25.5%;" title="Mid-shot switch"></span>
+        <span class="live-track-notch" id="switchNotch2" style="left: 68.7%;" title="Mid-shot switch"></span>
       </div>
       <div class="stage-timeline" id="stageTimeline"></div>
     </div>
   </div>
 </section>
 
-
-<!-- Act 03: Fast Unscripted Action — Outdoor Sprints Leading Into the Alpine Ski Multi-Stage Climax -->
-<section class="alt-bg" id="generalization">
+<!-- Act 03: Natural-Language Single- & Multi-Axis Precision -->
+<section class="alt-bg" id="grammar">
   <div class="container">
     <div class="sec-header" style="margin-bottom: 24px;">
-      <div class="sec-eyebrow" data-i18n="gen_eyebrow">Act 03 · Beyond Walking</div>
-      <h2 data-i18n="gen_title">Beyond Walking - Always With You in Motion</h2>
+      <div class="sec-eyebrow" data-i18n="gr_eyebrow">Act 03 · Language to Motion</div>
+      <h2 data-i18n="gr_title">Single- &amp; Multi-Axis Precision</h2>
     </div>
 
     <div class="grammar-group-head">
-      <span class="grammar-group-title" data-i18n="gen_row1_t">03A · Going for a Run (2.0 m/s)</span>
+      <span class="grammar-group-title" data-i18n="gr_row1_t">03A · Single-Factor Directives (Other Axes Locked)</span>
     </div>
-    <div class="gen-grid">
-      <div class="video-card">
-        <div class="vc-media">
-          <video muted loop playsinline controls preload="metadata" poster="assets/videos/p1_sprint_arctic.jpg?v=20261219b">
-            <source src="assets/videos/p1_sprint_arctic.mp4?v=20261219b" type="video/mp4">
-          </video>
-        </div>
-        <div class="vc-body">
-          <span class="vc-scene-tag" data-i18n="p1_scene">Arctic Coast · 2.0 m/s</span>
-          <h3 class="vc-title" data-i18n="p1_title">“Stay with him as he sprints across the coast and orbit clockwise.”</h3>
-        </div>
-      </div>
+    <div class="grammar-grid" id="grammarGridSingle"></div>
 
-      <div class="video-card">
-        <div class="vc-media">
-          <video muted loop playsinline controls preload="metadata" poster="assets/videos/p2_sprint_suburb.jpg?v=20261219b">
-            <source src="assets/videos/p2_sprint_suburb.mp4?v=20261219b" type="video/mp4">
-          </video>
-        </div>
-        <div class="vc-body">
-          <span class="vc-scene-tag" data-i18n="p2_scene">Suburban Avenue · 2.0 m/s</span>
-          <h3 class="vc-title" data-i18n="p2_title">“Chase him sprinting down the street while pulling back into a high shot.”</h3>
-        </div>
-      </div>
-    </div>
-
-    <!-- Climax Finale: Putting Everything Together on Fast Downhill Skiing -->
     <div class="grammar-group-head second">
-      <span class="grammar-group-title" data-i18n="gen_row2_t">03B · Hitting the Slopes</span>
+      <span class="grammar-group-title" data-i18n="gr_row2_t">03B · Composed Multi-Factor Directives</span>
     </div>
-    <div class="hero-theater" style="margin-top:0; max-width: 100%;">
-      <div class="hero-video-wrap">
-        <div class="live-cmd-hud" id="heroCmdHud">
-          <span class="live-cmd-dot"></span>
-          <span class="live-cmd-tag" id="heroCmdTag">LIVE · 1/3</span>
-          <span class="live-cmd-text" id="heroCmdText">“Drop in behind the skier and push closer as they carve.”</span>
-        </div>
-        <video id="heroVideo" autoplay muted loop playsinline controls preload="metadata" poster="assets/videos/hero_alpine_ski.jpg?v=20261219b">
-          <source src="assets/videos/hero_alpine_ski.mp4?v=20261219b" type="video/mp4">
-        </video>
-      </div>
-      <div class="live-track-wrap" id="heroTrackWrap">
-        <div class="live-track-fill" id="heroTrackFill"></div>
-        <span class="live-track-notch" style="left: 21.3%;" title="Mid-shot switch"></span>
-        <span class="live-track-notch" style="left: 78.0%;" title="Mid-shot switch"></span>
-      </div>
-      <div class="hero-theater-bar">
-        <div class="hero-theater-title" data-i18n="hero_vid_instr">Continuous unscripted downhill take combining push-in, a full 360° clockwise orbit, and an overhead alpine reveal.</div>
-        <span class="live-chip" data-i18n="hero_vid_chip">Alpine Ski</span>
-      </div>
-    </div>
+    <div class="grammar-grid" id="grammarGridDual"></div>
   </div>
 </section>
 
@@ -1288,7 +1268,7 @@
 
 
 <script>
-const V_TAG = "?v=20261219b";
+const V_TAG = "?v=20261222a";
 const HERO_STAGES = {
   en: [
     { t: 0.0, tag: "LIVE · 1/3", text: "“Drop in behind the skier and push closer as they carve.”" },
@@ -1305,88 +1285,88 @@ const SWITCH_DEMOS = [
   {
     id: "s1",
     video: "assets/videos/s1_switch_pyramid.mp4" + V_TAG,
-    poster: "assets/videos/s1_switch_pyramid.jpg" + V_TAG,
-    thumb: "assets/videos/s1_switch_pyramid_thumb.jpg" + V_TAG,
+    poster: "assets/videos/s1_switch_pyramid.webp" + V_TAG,
+    thumb: "assets/videos/s1_switch_pyramid_thumb.webp" + V_TAG,
     en: {
-      scene: "Egypt Pyramids",
+      scene: "Egypt Sphinx & Pyramids",
       stages: [
-        { t: 0, range: "0 – 7 s", text: "“Move in closer as he walks across the dunes.”" },
-        { t: 7, range: "7 – 14 s", text: "“Now circle clockwise around him, keep the same distance.”" },
-        { t: 14, range: "14 – 21 s", text: "“Pull back and rise up to show the pyramids behind him.”" }
+        { t: 0.0, range: "0 – 5.3 s", text: "“Move in closer as he walks across the sunlit sand toward the monument.”" },
+        { t: 5.3, range: "5.3 – 14.3 s", text: "“Now sweep around to the front as he pauses to gaze up at the temple.”" },
+        { t: 14.3, range: "14.3 – 20.8 s", text: "“Pull back and climb high to reveal the ancient skyline behind him.”" }
       ]
     },
     zh: {
-      scene: "埃及金字塔",
+      scene: "埃及狮身人面像与金字塔",
       stages: [
-        { t: 0, range: "0 – 7 s", text: "“跟紧沙丘上的行人，把镜头慢慢推近。”" },
-        { t: 7, range: "7 – 14 s", text: "“现在保持距离不变，顺时针绕着他拍。”" },
-        { t: 14, range: "14 – 21 s", text: "“拉远并抬高机位，把身后的金字塔露出来。”" }
+        { t: 0.0, range: "0 – 5.3 s", text: "“随他踏过阳光沙地，把镜头平滑推近。”" },
+        { t: 5.3, range: "5.3 – 14.3 s", text: "“趁他驻足仰望古迹，环绕切到正前方。”" },
+        { t: 14.3, range: "14.3 – 20.8 s", text: "“迎面拉远爬升，展开身后的古迹与大漠天际线。”" }
       ]
     }
   },
   {
     id: "s2",
     video: "assets/videos/s2_switch_venice.mp4" + V_TAG,
-    poster: "assets/videos/s2_switch_venice.jpg" + V_TAG,
-    thumb: "assets/videos/s2_switch_venice_thumb.jpg" + V_TAG,
+    poster: "assets/videos/s2_switch_venice.webp" + V_TAG,
+    thumb: "assets/videos/s2_switch_venice_thumb.webp" + V_TAG,
     en: {
       scene: "Venice Canal Bridge",
       stages: [
-        { t: 0, range: "0 – 7 s", text: "“Back off a bit and frame her on the left side of the bridge.”" },
-        { t: 7, range: "7 – 14 s", text: "“Lift the camera straight up and bring her back to center.”" },
-        { t: 14, range: "14 – 21 s", text: "“Close back in and shift her over to the right third.”" }
+        { t: 0.0, range: "0 – 6.0 s", text: "“Sweep from the open canal around to the front as he climbs the stone bridge.”" },
+        { t: 6.0, range: "6.0 – 15.0 s", text: "“Now reverse direction and swing smoothly back across the water as he waves.”" },
+        { t: 15.0, range: "15.0 – 20.8 s", text: "“Drop low over the water and pull far back to frame the entire stone bridge and canal.”" }
       ]
     },
     zh: {
       scene: "威尼斯水上拱桥",
       stages: [
-        { t: 0, range: "0 – 7 s", text: "“稍稍退远，把她放在拱桥画面的左侧三分之一。”" },
-        { t: 7, range: "7 – 14 s", text: "“垂直把机位拉高，同时把她拉回画面正中。”" },
-        { t: 14, range: "14 – 21 s", text: "“再推近回来，把她切到画面右侧三分之一。”" }
+        { t: 0.0, range: "0 – 6.0 s", text: "“随他走上白色拱桥，从运河侧面环扫到正前方。”" },
+        { t: 6.0, range: "6.0 – 15.0 s", text: "“立刻反向折返，在他桥头挥手时掠过碧绿水面。”" },
+        { t: 15.0, range: "15.0 – 20.8 s", text: "“贴近水面压低机位大幅拉远，把整座拱桥与碧绿运河收入镜头。”" }
       ]
     }
   },
   {
     id: "s3",
     video: "assets/videos/s3_switch_lake.mp4" + V_TAG,
-    poster: "assets/videos/s3_switch_lake.jpg" + V_TAG,
-    thumb: "assets/videos/s3_switch_lake_thumb.jpg" + V_TAG,
+    poster: "assets/videos/s3_switch_lake.webp" + V_TAG,
+    thumb: "assets/videos/s3_switch_lake_thumb.webp" + V_TAG,
     en: {
       scene: "Alpine Giant Lake",
       stages: [
-        { t: 0, range: "0 – 7 s", text: "“Arc clockwise around her along the hillside.”" },
-        { t: 7, range: "7 – 14 s", text: "“Reverse direction—swing back counterclockwise now.”" },
-        { t: 14, range: "14 – 21 s", text: "“Climb high and pull back to open up the lake and peaks.”" }
+        { t: 0.0, range: "0 – 6.0 s", text: "“Push in closer from the front as he strolls along the alpine lakefront.”" },
+        { t: 6.0, range: "6.0 – 15.0 s", text: "“Now sweep around him at the water's edge to open up the giant lake and peaks.”" },
+        { t: 15.0, range: "15.0 – 20.8 s", text: "“Pull far back and climb high to reveal the entire shoreline and mountains.”" }
       ]
     },
     zh: {
       scene: "雪山超大湖泊",
       stages: [
-        { t: 0, range: "0 – 7 s", text: "“沿着山坡顺时针绕着她弧线跟拍。”" },
-        { t: 7, range: "7 – 14 s", text: "“立刻反向，改为逆时针绕回来。”" },
-        { t: 14, range: "14 – 21 s", text: "“拉远爬升，把整片大湖和雪山全景展开。”" }
+        { t: 0.0, range: "0 – 6.0 s", text: "“迎着沿湖岸漫步的旅行者，从前侧平滑推近。”" },
+        { t: 6.0, range: "6.0 – 15.0 s", text: "“趁他在水边驻足观景，绕飞展开整片雪山大湖。”" },
+        { t: 15.0, range: "15.0 – 20.8 s", text: "“顺势拉高拉远，把整条湖岸线与雪山全景收入镜头。”" }
       ]
     }
   },
   {
     id: "s4",
     video: "assets/videos/s4_switch_temple_plaza.mp4" + V_TAG,
-    poster: "assets/videos/s4_switch_temple_plaza.jpg" + V_TAG,
-    thumb: "assets/videos/s4_switch_temple_plaza_thumb.jpg" + V_TAG,
+    poster: "assets/videos/s4_switch_temple_plaza.webp" + V_TAG,
+    thumb: "assets/videos/s4_switch_temple_plaza_thumb.webp" + V_TAG,
     en: {
       scene: "Sunlit Temple Plaza",
       stages: [
-        { t: 0, range: "0 – 7 s", text: "“Rise straight up above him while keeping the same distance.”" },
-        { t: 7, range: "7 – 14 s", text: "“Hold this height and sweep clockwise around the plaza.”" },
-        { t: 14, range: "14 – 21 s", text: "“Pull out and climb higher to take in the whole courtyard.”" }
+        { t: 0.0, range: "0 – 5.3 s", text: "“Lead from the front and push in close as he walks toward the camera.”" },
+        { t: 5.3, range: "5.3 – 14.3 s", text: "“Now wrap smoothly from his front all the way around behind him.”" },
+        { t: 14.3, range: "14.3 – 20.8 s", text: "“Keep orbiting while climbing and pulling back to reveal the grand courtyard.”" }
       ]
     },
     zh: {
       scene: "阳光高台广场",
       stages: [
-        { t: 0, range: "0 – 7 s", text: "“别拉远，原地垂直把镜头拉高俯拍他。”" },
-        { t: 7, range: "7 – 14 s", text: "“稳住这个高度，顺时针绕着广场拍一圈。”" },
-        { t: 14, range: "14 – 21 s", text: "“继续退远拉高，把整座阳光广场收进镜头。”" }
+        { t: 0.0, range: "0 – 5.3 s", text: "“从正前方迎接他走近，顺势推入人物特写。”" },
+        { t: 5.3, range: "5.3 – 14.3 s", text: "“趁他仰望古殿，一气呵成从正面大角度绕到身后。”" },
+        { t: 14.3, range: "14.3 – 20.8 s", text: "“继续螺旋攀升并拉远，展现整座阳光神庙广场。”" }
       ]
     }
   }
@@ -1395,42 +1375,42 @@ const SWITCH_DEMOS = [
 const GRAMMAR_SINGLE = [
   {
     video: "assets/videos/g1_reframe_australia.mp4" + V_TAG,
-    poster: "assets/videos/g1_reframe_australia.jpg" + V_TAG,
-    en: { title: "“Keep this distance, just slide him from the left third to the right.”", scene: "Rural Australia" },
-    zh: { title: "“保持当前距离和角度，把人物从画面左侧平滑移到右侧。”", scene: "澳洲桉树林公路" }
+    poster: "assets/videos/g1_reframe_australia.webp" + V_TAG,
+    en: { title: "“Frame him on the right third first, sweep him to the left third, then pull high and back.”", scene: "Rural Australia" },
+    zh: { title: "“先把他放到画面右三分之一，平滑切到左三分之一，再拉高拉远。”", scene: "澳洲桉树林公路" }
   },
   {
     video: "assets/videos/g3_crane_ruins.mp4" + V_TAG,
-    poster: "assets/videos/g3_crane_ruins.jpg" + V_TAG,
-    en: { title: "“Stay the same distance away and lift straight up over the stone arch.”", scene: "Ancient Ruins" },
-    zh: { title: "“保持视距不变，垂直拉升越过石拱遗迹。”", scene: "山顶古典遗迹" }
+    poster: "assets/videos/g3_crane_ruins.webp" + V_TAG,
+    en: { title: "“Dive down from high above into a close hero shot framing the hilltop stone arch.”", scene: "Ancient Ruins" },
+    zh: { title: "“从高空俯冲切近，把人物与山顶石拱遗迹框进镜头。”", scene: "山顶古典遗迹" }
   },
   {
     video: "assets/videos/g4_orbit_western_garden.mp4" + V_TAG,
-    poster: "assets/videos/g4_orbit_western_garden.jpg" + V_TAG,
-    en: { title: "“Circle clockwise around him through the courtyard without changing height.”", scene: "Western Garden" },
-    zh: { title: "“保持高度和距离，在庭院里顺时针绕着他拍。”", scene: "欧式石拱庭院" }
+    poster: "assets/videos/g4_orbit_western_garden.webp" + V_TAG,
+    en: { title: "“Sweep a wide smooth orbit around him as he stops to admire the stone courtyard.”", scene: "Western Garden" },
+    zh: { title: "“保持高度与距离，绕着驻足观景的他平滑环拍庭院。”", scene: "欧式石拱庭院" }
   }
 ];
 
 const GRAMMAR_DUAL = [
   {
     video: "assets/videos/g2_dolly_downtown.mp4" + V_TAG,
-    poster: "assets/videos/g2_dolly_downtown.jpg" + V_TAG,
-    en: { title: "“Glide in closer and drop down low as he strolls down the brick street.”", scene: "Downtown West" },
-    zh: { title: "“趁他走过红砖大道，平滑推近并压低到低机位。”", scene: "现代商业大道" }
+    poster: "assets/videos/g2_dolly_downtown.webp" + V_TAG,
+    en: { title: "“Lead from the front and push in, then drop down low to frame the sunset boulevard.”", scene: "Downtown West" },
+    zh: { title: "“从正前方迎面推近，随后压低机位拍出夕阳红砖大道。”", scene: "现代商业大道" }
   },
   {
     video: "assets/videos/g5_diagonal_cabin_lake.mp4" + V_TAG,
-    poster: "assets/videos/g5_diagonal_cabin_lake.jpg" + V_TAG,
-    en: { title: "“Back away and climb diagonally to reveal the turquoise lake—don't orbit.”", scene: "Cabin Lake" },
-    zh: { title: "“不要绕飞，直接斜向退远拉升把碧蓝湖景拍出来。”", scene: "碧蓝湖畔" }
+    poster: "assets/videos/g5_diagonal_cabin_lake.webp" + V_TAG,
+    en: { title: "“Pull straight back and climb from the front as he walks out onto the wooden lagoon bridge.”", scene: "Cabin Lake" },
+    zh: { title: "“随他走上湖面木桥，从正前方斜向拉远爬升展现碧蓝湖景。”", scene: "碧蓝湖畔木桥" }
   },
   {
     video: "assets/videos/g6_spiral_pine_forest.mp4" + V_TAG,
-    poster: "assets/videos/g6_spiral_pine_forest.jpg" + V_TAG,
-    en: { title: "“Spiral clockwise upward above him as he walks into the pines.”", scene: "Stone Pine Forest" },
-    zh: { title: "“顺时针边绕飞边爬升，螺旋俯瞰松林山谷。”", scene: "松林山谷" }
+    poster: "assets/videos/g6_spiral_pine_forest.webp" + V_TAG,
+    en: { title: "“Wrap around from behind to his front, then climb high and pull out over the pine valley.”", scene: "Stone Pine Forest" },
+    zh: { title: "“从身后大幅绕至正前方，再顺势拉高拉远俯瞰松林山谷。”", scene: "松林山谷" }
   }
 ];
 
@@ -1473,26 +1453,22 @@ const I18N = {
     cta_demos: "Watch Closed-Loop Demos", cta_results: "Key Results",
     cta_paper: "Paper (arXiv Submitted)", cta_code: "Code & CineKite-1M (Coming Soon)", cta_bib: "BibTeX",
     demo_eyebrow: "Closed-Loop Demonstrations", demo_title: "From Natural Language to Real-Time Embodied Cinematography",
-    cap1_num: "Act 01 · Language to Motion", cap1_t: "Single- & Multi-Axis Precision",
+    cap1_num: "Act 01 · Beyond Walking", cap1_t: "Always With You in Motion",
     cap2_num: "Act 02 · Mid-Flight Directing", cap2_t: "Live Unreset Command Switching",
-    cap3_num: "Act 03 · Beyond Walking", cap3_t: "Always With You in Motion",
-    hero_vid_instr: "Continuous unscripted downhill take combining push-in, a full 360° clockwise orbit, and an overhead alpine reveal.",
-    hero_vid_chip: "Alpine Ski",
+    cap3_num: "Act 03 · Language to Motion", cap3_t: "Single- & Multi-Axis Precision",
+    hero_vid_chip: "Alpine Ski · 3-Stage Switch",
     hero_motivation: "Tell your camera drone <em>“Pull back, then arc around me to reveal the coast”</em>—and keep walking, turning, or accelerating freely. <strong>HeyCine</strong> plans and controls flight directly in <strong>camera–subject relation space</strong>, turning plain language and onboard vision into smooth, invariant-preserving cinematography that adapts seamlessly across unreset mid-shot switches.",
     p1_tag: "01 · Visual Progress", p1_t: "Progress-Grounded Planning", p1_d: "Tracks visual progress rather than elapsed time, preventing stalls under platform lag.",
     p2_tag: "02 · Geometric Locks", p2_t: "Invariant-Preserving Grounding", p2_d: "Re-anchors plans to live views and locks uncommanded distance and height axes.",
     p3_tag: "03 · Unreset Switches", p3_t: "Decoupled Reflex & Gaze", p3_d: "Absorbs abrupt mid-shot switches while keeping the moving subject framed.",
     sw_eyebrow: "Act 02 · Live Mid-Flight Switching", sw_title: "Change Directing Intent Mid-Shot — Without Resetting",
     sw_hint: "Hover a scene to switch",
-    gr_row1_t: "01A · Single-Factor Directives (Other Axes Locked)",
-    gr_row2_t: "01B · Composed Multi-Factor Directives",
-    gen_eyebrow: "Act 03 · Beyond Walking", gen_title: "Beyond Walking - Always With You in Motion",
-    gen_row1_t: "03A · Going for a Run (2.0 m/s)",
-    gen_row2_t: "03B · Hitting the Slopes",
+    gr_eyebrow: "Act 03 · Language to Motion", gr_title: "Single- & Multi-Axis Precision",
+    gr_row1_t: "03A · Single-Factor Directives (Other Axes Locked)",
+    gr_row2_t: "03B · Composed Multi-Factor Directives",
+    gen_title: "Beyond Walking - Always With You in Motion",
     p1_scene: "Arctic Coast · 2.0 m/s",
     p1_title: "“Stay with him as he sprints across the coast and orbit clockwise.”",
-    p2_scene: "Suburban Avenue · 2.0 m/s",
-    p2_title: "“Chase him sprinting down the street while pulling back into a high shot.”",
     teaser_cap: "<strong>Language-directed embodied cinematography of a moving subject.</strong> Given plain-language directives such as <em>“Pull back, then arc around me to reveal the coast”</em>, <strong>HeyCine</strong> continuously reshapes its 3D flight path as the subject moves along an unpredicted trail—coordinating 2D framing, standoff distance, relative height, and azimuthal viewpoint online without state resets.",
     meth_eyebrow: "Framework", meth_title: "Progress-Grounded Relational Control", meth_sub: "HeyCine factorizes filming into five image-space visual relation channels across three rate-matched stages—separating shot progression from disturbance rejection.",
     s1_t: "Vision-Language Relation Planner", s1_d: "Fuses Qwen3-VL multimodal context with a coarse visual progress token comparing live and onset frames, applying scalar-time dropout and conditional flow matching to predict 3 s coupled relational deltas.",
@@ -1524,26 +1500,22 @@ const I18N = {
     cta_demos: "观看高清闭环演示", cta_results: "核心实验结果",
     cta_paper: "论文 (已提交 arXiv)", cta_code: "代码与 CineKite-1M (即将开源)", cta_bib: "BibTeX",
     demo_eyebrow: "闭环实飞演示", demo_title: "从自然语言口令到实时具身摄影",
-    cap1_num: "第一幕 · 语言到精准运镜", cap1_t: "单轴锁定与双轴协同",
+    cap1_num: "第一幕 · 不止慢走", cap1_t: "随时随行，跟拍每一刻",
     cap2_num: "第二幕 · 飞行中改口令", cap2_t: "无重置实时动态切镜",
-    cap3_num: "第三幕 · 不止慢走", cap3_t: "随时随行，跟拍每一刻",
-    hero_vid_instr: "集齐自然语言、无重置三段切镜、完整 360° 环绕与高速滑降的终极一镜到底实拍。",
-    hero_vid_chip: "高山滑雪",
+    cap3_num: "第三幕 · 语言到精准运镜", cap3_t: "单轴锁定与双轴协同",
+    hero_vid_chip: "高山滑雪 · 三段无重置切镜",
     hero_motivation: "只需对无人机说一句<em>“先拉远，再绕着我环飞把海岸露出来”</em>，随后自由行走、转弯或加速。<strong>HeyCine</strong> 直接在<strong>相机–主体关系空间</strong>进行规划与控制，仅凭自然语言与机载视觉即可完成平滑、锁轴不漂移、支持中途无重置切镜的闭环自主拍摄。",
     p1_tag: "01 · 视觉进度", p1_t: "视觉进度关系规划", p1_d: "按视觉进展而非流逝时间推进运镜，避免滞后导致的提前停滞。",
     p2_tag: "02 · 几何锁轴", p2_t: "保不变量轨迹落地", p2_d: "实时重锚定观测，并对未指令的视距与高度轴施加几何锁定。",
     p3_tag: "03 · 无重置切镜", p3_t: "解耦反射与光学凝视", p3_d: "平稳吸收中途指令突变下的惯性切换，全程稳帧不丢目标。",
     sw_eyebrow: "第二幕 · 飞行中实时切换口令", sw_title: "中途临时改指令，机身零重置无缝切镜",
     sw_hint: "鼠标悬停切换场景",
-    gr_row1_t: "01A · 单维度自然口令（非指令轴锁定）",
-    gr_row2_t: "01B · 复合维度自然口令",
-    gen_eyebrow: "第三幕 · 不止慢走", gen_title: "不止慢走 - 随时随行，跟拍每一刻",
-    gen_row1_t: "03A · 户外跑步（2.0 m/s）",
-    gen_row2_t: "03B · 高山滑雪",
+    gr_eyebrow: "第三幕 · 语言到精准运镜", gr_title: "单轴锁定与双轴协同",
+    gr_row1_t: "03A · 单维度自然口令（非指令轴锁定）",
+    gr_row2_t: "03B · 复合维度自然口令",
+    gen_title: "不止慢走 - 随时随行，跟拍每一刻",
     p1_scene: "极地海岸 · 2.0 m/s",
     p1_title: "“跟紧冲刺跑过海岸的他，顺时针近距绕拍。”",
-    p2_scene: "阳光大道 · 2.0 m/s",
-    p2_title: "“追拍沿大道疾跑的他，一边拉远一边爬升到高空。”",
     teaser_cap: "<strong>面向不可预测运动主体的自然语言具身摄影。</strong>仅输入<em>“拉远并环绕主体揭示海岸”</em>等自然语言指令，<strong>HeyCine</strong> 即可随人物自由移动持续在线重塑三维轨迹，同步协调二维构图、视距、相对高度与环绕方位角，无需状态重置。",
     meth_eyebrow: "方法框架", meth_title: "基于视觉进度锚定的关系空间控制", meth_sub: "HeyCine 将拍摄分解为 5 维图像空间视觉关系通道与三个频率匹配的阶段，彻底解耦运镜推进与扰动抑制。",
     s1_t: "视觉–语言关系规划器", s1_d: "融合 Qwen3-VL 多模态上下文与对比当前帧和起点帧的粗粒度视觉进度 Token，结合标量时间 Dropout 与条件流匹配并行生成 3 秒关系变化轨迹。",
@@ -1635,16 +1607,28 @@ function renderStageTimeline(currentTime = 0) {
 function loadSwitchDemo(autoplay = false) {
   const demo = SWITCH_DEMOS[activeSwitchIdx];
   const vid = document.getElementById("switchVideo");
-  if (vid.getAttribute("data-src") !== demo.video) {
-    vid.setAttribute("data-src", demo.video);
+  const curWanted = vid.getAttribute("data-wanted-src");
+  if (curWanted !== demo.video) {
+    vid.setAttribute("data-wanted-src", demo.video);
     vid.poster = demo.poster;
-    vid.src = demo.video;
-    vid.load();
+    if (autoplay || vid.getAttribute("data-loaded") === "1") {
+      vid.src = demo.video;
+      vid.setAttribute("data-loaded", "1");
+      vid.preload = "auto";
+      vid.load();
+    } else {
+      vid.setAttribute("data-src", demo.video);
+    }
   }
   if (autoplay) vid.play().catch(() => {});
   lastSwitchStageIdx = -1;
+  const n1 = document.getElementById("switchNotch1");
+  const n2 = document.getElementById("switchNotch2");
+  const stgs = demo[lang].stages;
+  if (n1 && stgs[1]) n1.style.left = `${(stgs[1].t / 20.83) * 100}%`;
+  if (n2 && stgs[2]) n2.style.left = `${(stgs[2].t / 20.83) * 100}%`;
   renderStageTimeline(vid.currentTime || 0);
-  updateSwitchLiveHud(vid.currentTime || 0, vid.duration || 21.0, true);
+  updateSwitchLiveHud(vid.currentTime || 0, vid.duration || 20.83, true);
 }
 
 function buildGrammarCards(list) {
@@ -1653,9 +1637,7 @@ function buildGrammarCards(list) {
     return `
       <div class="video-card">
         <div class="vc-media">
-          <video muted loop playsinline controls preload="metadata" poster="${g.poster}">
-            <source src="${g.video}" type="video/mp4">
-          </video>
+          <video data-autoplay muted loop playsinline controls preload="none" poster="${g.poster}" data-src="${g.video}"></video>
         </div>
         <div class="vc-body">
           <span class="vc-scene-tag">${info.scene}</span>
@@ -1672,20 +1654,62 @@ function renderGrammarGrid() {
   observeLazyVideos();
 }
 
+let lazyLoadObserver = null;
+let lazyPlayObserver = null;
+
+function hydrateVideo(v) {
+  const ds = v.getAttribute("data-src");
+  if (ds) {
+    v.src = ds;
+    v.removeAttribute("data-src");
+    v.setAttribute("data-loaded", "1");
+    v.preload = "auto";
+    v.load();
+  }
+}
+
 function observeLazyVideos() {
-  if (!("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((entries) => {
+  if (lazyLoadObserver) lazyLoadObserver.disconnect();
+  if (lazyPlayObserver) lazyPlayObserver.disconnect();
+  const allVideos = Array.from(document.querySelectorAll("video"));
+  if (!("IntersectionObserver" in window)) {
+    allVideos.forEach(hydrateVideo);
+    return;
+  }
+  // Prefetch just before entering viewport (UnrealZoo lazy-load pattern)
+  lazyLoadObserver = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        hydrateVideo(e.target);
+        lazyLoadObserver.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: "240px 0px", threshold: 0.01 });
+
+  // Only decode/play videos currently visible in the viewport; pause off-screen immediately
+  lazyPlayObserver = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       const v = e.target;
-      if (e.isIntersecting) {
-        v.play().catch(() => {});
+      if (e.isIntersecting && !document.hidden) {
+        hydrateVideo(v);
+        if (v.hasAttribute("data-autoplay")) v.play().catch(() => {});
       } else if (!v.paused) {
         v.pause();
       }
     });
-  }, { threshold: 0.35 });
-  document.querySelectorAll(".video-card video").forEach((v) => io.observe(v));
+  }, { threshold: 0.20 });
+
+  allVideos.forEach((v) => {
+    lazyLoadObserver.observe(v);
+    lazyPlayObserver.observe(v);
+  });
 }
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    document.querySelectorAll("video").forEach((v) => { if (!v.paused) v.pause(); });
+  }
+});
 
 function applyI18n() {
   const dict = I18N[lang];
@@ -1814,6 +1838,7 @@ document.getElementById("copyBibtex").addEventListener("click", () => {
 
 applyI18n();
 loadSwitchDemo(false);
+observeLazyVideos();
 renderTable();
 </script>
 </body>
